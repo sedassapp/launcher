@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sekolahpintar-v3';
+const CACHE_NAME = 'sedassapp-v1';
 const ASSETS = [
   './',
   './index.html',
