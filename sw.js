@@ -1,13 +1,13 @@
-const CACHE_NAME = 'sedassapp-v4';
+const CACHE_NAME = 'sedassapp-v5';
 const ASSETS = [
   './',
   './index.html',
-  './favicon-v4.png',
-  './apple-touch-icon-v4.png',
-  './icon-192-v4.png',
-  './icon-512-v4.png',
-  './icon-512-maskable-v4.png',
-  './manifest.json?v=4'
+  './favicon-v5.png',
+  './apple-touch-icon-v5.png',
+  './icon-192-v5.png',
+  './icon-512-v5.png',
+  './icon-512-maskable-v5.png',
+  './manifest.json?v=5'
 ];
 
 // Install Event: bypass stale HTTP cache so new icons/manifest are guaranteed fresh

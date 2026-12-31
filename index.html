@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="icon" type="image/png" href="favicon-v4.png">
-    <link rel="manifest" href="manifest.json?v=4">
+    <link rel="icon" type="image/png" href="favicon-v5.png">
+    <link rel="manifest" href="manifest.json?v=5">
     <meta name="theme-color" content="#0f172a">
 
     <!-- iOS PWA Support -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="SedassApp">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v4.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v5.png">
 
     <title>SedassApp</title>
     <style>
@@ -298,7 +298,7 @@
     <div role="region" aria-label="Pasang Aplikasi SedassApp">
         <div id="installBanner" class="install-banner" popover="manual">
             <div class="install-banner__header">
-                <img src="icon-192-v4.png" alt="" width="44" height="44" class="install-banner__icon">
+                <img src="icon-192-v5.png" alt="" width="44" height="44" class="install-banner__icon">
                 <div class="install-banner__text">
                     <p id="installTitle" class="install-banner__title">Pasang SedassApp</p>
                     <p id="installDesc" class="install-banner__desc">Tambah ke skrin utama untuk akses lebih pantas.</p>
@@ -492,7 +492,7 @@
         // Daftar Service Worker untuk fungsi PWA
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js?v=4')
+                navigator.serviceWorker.register('./sw.js?v=5')
                     .then(reg => {
                         reg.update();
                         console.log('Service Worker registered successfully:', reg.scope);
