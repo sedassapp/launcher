@@ -1,25 +1,31 @@
-const CACHE_NAME = 'sedassapp-v3';
+const CACHE_NAME = 'sedassapp-v4';
 const ASSETS = [
   './',
   './index.html',
-  './favicon.png',
-  './apple-touch-icon.png',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-512-maskable.png',
-  './manifest.json'
+  './favicon-v4.png',
+  './apple-touch-icon-v4.png',
+  './icon-192-v4.png',
+  './icon-512-v4.png',
+  './icon-512-maskable-v4.png',
+  './manifest.json?v=4'
 ];
 
-// Install Event
+// Install Event: bypass stale HTTP cache so new icons/manifest are guaranteed fresh
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS);
+      return Promise.all(
+        ASSETS.map((url) =>
+          fetch(url, { cache: 'reload' }).then((res) => {
+            if (res.ok) return cache.put(url, res);
+          })
+        )
+      );
     }).then(() => self.skipWaiting())
   );
 });
 
-// Activate Event
+// Activate Event: delete all older caches immediately
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => {
@@ -34,20 +40,19 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Fetch Event
+// Fetch Event: network-first for same-origin app shell & icons (offline fallback to cache)
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  const reqUrl = new URL(e.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
   e.respondWith(
-    caches.match(e.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        // Fetch fresh in background
-        fetch(e.request).then((networkResponse) => {
-          if (networkResponse.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, networkResponse));
-          }
-        }).catch(() => {/* Ignore network errors when offline */});
-        return cachedResponse;
+    fetch(e.request).then((networkResponse) => {
+      if (networkResponse && networkResponse.status === 200) {
+        const clone = networkResponse.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
       }
-      return fetch(e.request);
-    })
+      return networkResponse;
+    }).catch(() => caches.match(e.request))
   );
 });
